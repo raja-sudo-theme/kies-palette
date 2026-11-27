@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>AI Liquid Glass Theme Studio ✨</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at top,#1a1630 0%,#090b10 100%);color:#f8fafc;padding:12px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:11px;padding-bottom:40px}
+.card{background:rgba(20,24,38,.9);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:11px;background:rgba(16,185,129,.2);color:#34d399;border:1px solid rgba(52,211,153,.4);padding:3px 9px;border-radius:12px;font-weight:700}
+.lbl{font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.5px;display:flex;justify-content:space-between}
+.row{display:flex;gap:7px}
+input[type=text]{flex:1;background:#0b0e14;border:1px solid #2a3447;color:#fff;padding:9px 11px;border-radius:10px;font-size:13px;outline:none}
+button{border:none;font-weight:600;cursor:pointer;border-radius:10px}
+.btn-ai{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;padding:9px 13px;font-size:12.5px;white-space:nowrap}
+.btn-b{background:linear-gradient(135deg,#0a84ff,#2563eb);color:#fff;padding:8px 12px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#1e2436;color:#e2e8f0;padding:6px 10px;border-radius:16px;font-size:11.5px;border:1px solid #2e3a52}
+.chip.on{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border-color:#f472b6}
+.fbox{display:flex;justify-content:space-between;align-items:center;background:#0b0e14;border:1px dashed #3b4861;padding:8px 11px;border-radius:10px;font-size:12px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.citem{background:#0b0e14;border:1px solid #242e40;padding:6px 9px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#cbd5e1}
+input[type=color]{width:26px;height:22px;border:none;background:none;cursor:pointer}
+.sgrp{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.shdr{display:flex;justify-content:space-between;color:#cbd5e1}
+input[type=range]{width:100%;accent-color:#ec4899}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mock{position:relative;height:245px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:#0d131f}
+.mwall{position:absolute;inset:-8px;background:linear-gradient(135deg,#3b182e,#1a122b,#0f172a);background-size:cover;background-position:center;transition:all .3s}
+.mdim{position:absolute;inset:0;background:#000;opacity:.22}
+.mcont{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:7px}
+.mbar{padding:5px 8px;border-radius:9px;font-size:11px;font-weight:700;display:flex;justify-content:space-between}
+.mitem{padding:5px 7px;border-radius:8px;margin-bottom:4px;font-size:10px}
+.mbub{padding:6px 8px;font-size:10px;max-width:86%;margin-bottom:5px}
+.btn-main{width:100%;padding:14px;background:linear-gradient(135deg,#ec4899,#6366f1);color:#fff;font-size:14.5px;font-weight:700;border-radius:14px}
+.btn-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-s{padding:10px;background:#1e2636;color:#e2e8f0;font-size:12px;border:1px solid #2e3a52}
+#msg{text-align:center;font-size:12px;color:#34d399;min-height:18px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <strong style="font-size:15px">✨ AI Liquid Glass Studio</strong>
+    <span class="badge" id="jsState">Loading...</span>
+  </div>
+
+  <!-- 1. AI Generator -->
+  <div class="card">
+    <div class="lbl"><span>1. AI Wallpaper & Theme Generator</span><span style="color:#f472b6">Free AI</span></div>
+    <div class="row">
+      <input type="text" id="aiPrompt" placeholder="Cute cartoon girl, K-pop aesthetic, pink sky...">
+      <button type="button" class="btn-ai" id="bGenAi">✨ AI Make</button>
+    </div>
+    <div class="chips" id="aiChips">
+      <button type="button" class="chip" data-ai="random">🎲 Random AI</button>
+      <button type="button" class="chip on" data-ai="cartoon">🎀 Cute Cartoon Girl</button>
+      <button type="button" class="chip" data-ai="kpop">🎤 K-Pop Aesthetic</button>
+      <button type="button" class="chip" data-ai="sakura">🌸 Anime Sakura</button>
+      <button type="button" class="chip" data-ai="pastel">☁️ Pastel Dream</button>
+      <button type="button" class="chip" data-ai="cyber">🌌 Cyber Neon</button>
+    </div>
+  </div>
+
+  <!-- 2. Manual Upload & Name -->
+  <div class="card">
+    <div class="lbl"><span>2. Or Upload Own Photo</span><span id="modeLbl" style="color:#38bdf8">Dark Glass</span></div>
+    <input type="text" id="tName" value="Kies_Palette_Glass">
+    <div class="fbox">
+      <span id="fLbl" style="color:#94a3b8;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">AI / Default Wallpaper</span>
+      <label class="btn-b" style="cursor:pointer">
+        Gallery Photo
+        <input type="file" id="wIn" accept="image/*" style="display:none">
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. Colors -->
+  <div class="card">
+    <div class="lbl"><span>3. Auto-Synced Glass Palette</span><span style="color:#34d399;font-size:10px">Zero Glitch</span></div>
+    <div class="cgrid">
+      <div class="citem"><span>Home BG</span><input type="color" id="c1" value="#24101c"></div>
+      <div class="citem"><span>Bars / Menus</span><input type="color" id="c2" value="#36172a"></div>
+      <div class="citem"><span>My Bubble 1</span><input type="color" id="c3" value="#ec4899"></div>
+      <div class="citem"><span>My Bubble 2</span><input type="color" id="c9" value="#8b5cf6"></div>
+      <div class="citem"><span>Friend Bub</span><input type="color" id="c4" value="#3b182e"></div>
+      <div class="citem"><span>Main Text</span><input type="color" id="c5" value="#ffffff"></div>
+      <div class="citem"><span>Bio / Subtext</span><input type="color" id="c6" value="#fbcfe8"></div>
+      <div class="citem"><span>Accent / Icons</span><input type="color" id="c7" value="#f472b6"></div>
+    </div>
+  </div>
+
+  <!-- 4. Transparency & Glass Sliders -->
+  <div class="card">
+    <div class="lbl"><span>4. Liquid Glass Transparency</span></div>
+    <div class="sgrp"><div class="shdr"><span>💧 Glass Opacity (Lower = More Transparent)</span><span id="vOp">42%</span></div><input type="range" id="sOp" min="12" max="85" value="42"></div>
+    <div class="sgrp"><div class="shdr"><span>🌫️ Wallpaper Frost Blur</span><span id="vBl">6 px</span></div><input type="range" id="sBl" min="0" max="20" value="6"></div>
+    <div class="sgrp"><div class="shdr"><span>🌑 Wallpaper Dimming</span><span id="vDm">22%</span></div><input type="range" id="sDm" min="0" max="75" value="22"></div>
+    <div class="sgrp"><div class="shdr"><span>⚪ Bubble Corner Radius</span><span id="vRd">18 px</span></div><input type="range" id="sRd" min="8" max="24" value="18"></div>
+  </div>
+
+  <!-- 5. Live Preview -->
+  <div class="pgrid">
+    <div class="mock">
+      <div class="mwall" id="w1"></div><div class="mdim" id="d1"></div>
+      <div class="mcont">
+        <div>
+          <div class="mbar" id="bar1"><span>Telegram</span><span id="acc1">All</span></div>
+          <div style="margin-top:6px">
+            <div class="mitem" id="it1"><strong>Princess ✨</strong><br><span id="sub1" style="opacity:.88">AI Liquid Glass!</span></div>
+            <div class="mitem" id="it2"><strong>Kie's Palette 🎨</strong><br><span id="sub2" style="opacity:.88">Transparent UI 💧</span></div>
+          </div>
+        </div>
+        <div class="mbar" id="srch" style="font-weight:400;opacity:.9">Search...</div>
+      </div>
+    </div>
+    <div class="mock">
+      <div class="mwall" id="w2"></div><div class="mdim" id="d2"></div>
+      <div class="mcont">
+        <div class="mbar" id="bar2"><span>Princess ✨</span><span style="font-size:9px">online</span></div>
+        <div>
+          <div class="mbub" id="bf">Cute AI wallpaper 🌸</div>
+          <div class="mbub" id="bm" style="margin-left:auto">Gradient glass bubble ✨</div>
+        </div>
+        <div class="mbar" id="minp" style="font-weight:400;opacity:.9">Message...</div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn-main" id="bDl">⬇️ Download AI Theme (.attheme)</button>
+  <div class="btn-2">
+    <button type="button" class="btn-s" id="bSh">📤 Share to Telegram</button>
+    <button type="button" class="btn-s" id="bFx">🛡️ Fix Contrast</button>
+  </div>
+  <div id="msg"></div>
+</div>
+<script src="app.js?v=8"></script>
+</body>
+</html>
